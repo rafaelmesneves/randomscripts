@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Narrativas</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            font-family: monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        .bloco {
+            background-color: #262626;
+            border: 1px solid #404040;
+            margin-bottom: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        h2 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+        .saida {
+            background-color: #000;
+            padding: 10px;
+            border-left: 3px solid #00ff41;
+            min-height: 20px;
+            font-weight: bold;
+        }
+        button {
+            background-color: #404040;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            width: fit-content;
+        }
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="bloco">
+        <h2>Gênero fílmico/jogo</h2>
+        <div id="out-genero" class="saida">---</div>
+        <button onclick="sortear('genero')">Sortear</button>
+    </div>
+
+    <div class="bloco">
+        <h2>Tipo de protagonista</h2>
+        <div id="out-protagonista" class="saida">---</div>
+        <button onclick="sortear('protagonista')">Sortear</button>
+    </div>
+
+    <div class="bloco">
+        <h2>Vilão/Antagonista</h2>
+        <div id="out-vilao" class="saida">---</div>
+        <button onclick="sortear('vilao')">Sortear</button>
+    </div>
+
+    <div class="bloco">
+        <h2>Conflito central</h2>
+        <div id="out-conflito" class="saida">---</div>
+        <button onclick="sortear('conflito')">Sortear</button>
+    </div>
+
+    <div class="bloco">
+        <h2>Trama secundária</h2>
+        <div id="out-secundaria" class="saida">---</div>
+        <button onclick="sortear('secundaria')">Sortear</button>
+    </div>
+
+    <div class="bloco">
+        <h2>Trama terciária</h2>
+        <div id="out-terciaria" class="saida">---</div>
+        <button onclick="sortear('terciaria')">Sortear</button>
+    </div>
+
+    <div class="bloco">
+        <h2>Estilo da narrativa</h2>
+        <div id="out-estilo" class="saida">---</div>
+        <button onclick="sortear('estilo')">Sortear</button>
+    </div>
+</div>
+
+<script>
+    const dados = {
+        genero: ["Fantasia", "Ficção científica", "Terror", "Comédia", "Aventura", "Mistério", "Drama"],
+        protagonista: ["Herói relutante", "Antiherói", "Criança curiosa", "Cientista louco", "Guerreiro honrado", "Personagem comum em situação extraordinária"],
+        vilao: ["Criatura sobrenatural", "Inteligência artificial", "Monarca tirano", "Rival ambicioso", "Catástrofe natural", "Vilão oculto (alguém próximo do herói)"],
+        conflito: ["Salvar alguém", "Impedir destruição", "Descobrir a verdade", "Escapar de um lugar", "Restaurar equilíbrio (natureza, mundo, reino)"],
+        secundaria: ["Romance inesperado", "Traição de um aliado", "Mistério paralelo", "Ressentimento do passado", "Conflito familiar"],
+        terciaria: ["Humor/episódios cômicos", "Objeto mágico/perdido", "Rivalidade entre grupos", "Questão social"],
+        estilo: [
+            "A Jornada do Herói: Chamado > Recusa > Mentor > Provas > Morte/Renascimento > Retorno.",
+            "A Jornada da Heroína: Separação > Exploração > Reencontro com o feminino > Transformação interior.",
+            "Estrutura em Círculo: Zona de conforto > Desejo > Ir para o desconhecido > Enfrentar desafio > Conseguir > Pagar preço > Retorno > Transformação.",
+            "Estrutura In Medias Res: Começo no meio da ação > Revelação de antecedentes e motivações."
+        ]
+    };
+
+    function sortear(categoria) {
+        const lista = dados[categoria];
+        const resultado = lista[Math.floor(Math.random() * lista.length)];
+        document.getElementById(`out-${categoria}`).innerText = resultado;
+    }
+</script>
+
+</body>
+</html>
